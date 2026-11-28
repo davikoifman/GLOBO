@@ -7,7 +7,15 @@ function extensaoAceita(nome) {
   return formatos.includes(nome.slice(-4).toLowerCase());
 }
 
-export function prepararEnvio({ afiliada, programa, nomeOriginal, id }) {
+function formatarData(data) {
+  const doisDigitos = (numero) => String(numero).padStart(2, '0');
+  const hora = [data.getHours(), data.getMinutes(), data.getSeconds()].map(doisDigitos).join('');
+  const dia = doisDigitos(data.getDate());
+  const mes = doisDigitos(data.getMonth() + 1);
+  return `${hora}_${dia}${mes}`;
+}
+
+export function prepararEnvio({ afiliada, programa, nomeOriginal, email, data = new Date() }) {
   if (!extensaoAceita(nomeOriginal)) return null;
 
   const extensao = nomeOriginal.slice(-4);
@@ -15,8 +23,17 @@ export function prepararEnvio({ afiliada, programa, nomeOriginal, id }) {
     .replace(/[<>:"/\\|?*#%\x00-\x1f]/g, '-')
     .trim()
     .replace(/^[.]+|[.]+$/g, '');
-  const nomeBase = Array.from(titulo).slice(0, 100).join('') || 'arquivo';
-  return `${nomeBase}_${afiliada}_${programa}_${id}${extensao}`;
+  // Escape reversível para caracteres incompatíveis com nomes no OneDrive.
+  const contato = email.trim().replace(/[~<>:"/\\|?*#%]/g, (caractere) =>
+    `~${caractere.charCodeAt(0).toString(16).padStart(2, '0')}`
+  );
+  const sufixo = `_${afiliada}_${programa}_${contato}_${formatarData(data)}${extensao}`;
+  const limiteTitulo = Math.min(100, 255 - sufixo.length);
+  if (limiteTitulo < 1) return null;
+
+  const nomeBase = titulo.slice(0, limiteTitulo).replace(/[\uD800-\uDBFF]$/, '')
+    || 'arquivo'.slice(0, limiteTitulo);
+  return `${nomeBase}${sufixo}`;
 }
 
 if (typeof document !== 'undefined') {
@@ -28,6 +45,7 @@ if (typeof document !== 'undefined') {
     afiliada: document.getElementById('afiliada'),
     programa: document.getElementById('programa'),
     arquivo: document.getElementById('arquivo'),
+    email: document.getElementById('email'),
   };
 
   for (const [campo, opcoes] of [[campos.afiliada, afiliadas], [campos.programa, programas]]) {
@@ -51,6 +69,7 @@ if (typeof document !== 'undefined') {
 
   form.addEventListener('input', limparDownload);
   campos.arquivo.addEventListener('change', validarFormato);
+  campos.email.addEventListener('input', () => campos.email.setCustomValidity(''));
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -62,8 +81,14 @@ if (typeof document !== 'undefined') {
       afiliada: campos.afiliada.value,
       programa: campos.programa.value,
       nomeOriginal: arquivo.name,
-      id: crypto.randomUUID(),
+      email: campos.email.value,
     });
+
+    if (!nomeBase) {
+      campos.email.setCustomValidity('O e-mail é longo demais para o nome do arquivo. Informe outro endereço.');
+      campos.email.reportValidity();
+      return;
+    }
 
     urlDownload = URL.createObjectURL(arquivo);
     base.href = urlDownload;
