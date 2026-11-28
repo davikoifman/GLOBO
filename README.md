@@ -4,7 +4,7 @@ Portal estático em português para identificar materiais jornalísticos e encam
 
 ## Executar e publicar
 
-Na pasta do projeto, execute `python3 -m http.server 8000 --bind 127.0.0.1` e abra `http://127.0.0.1:8000`. Use uma hospedagem HTTPS aprovada, com acesso anônimo, e publique `index.html`, `portal.css` e `portal.js` juntos. O portal funciona sem dependências externas.
+Na pasta do projeto, execute `python3 -m http.server 8000 --bind 127.0.0.1` e abra `http://127.0.0.1:8000`. Use uma hospedagem HTTPS aprovada, com acesso anônimo, e publique `index.html`, `portal.css`, `portal.js`, `cabecalho.js` e `logo-tvglobo.png` juntos. O portal funciona sem dependências externas.
 
 No GitHub Pages, use **Settings → Pages → Deploy from a branch** e selecione **main / (root)**.
 

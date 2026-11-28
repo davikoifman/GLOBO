@@ -8,42 +8,37 @@ body { margin: 0; }
 header {
   position: relative;
   isolation: isolate;
-  background: #172d61;
+  background: radial-gradient(ellipse at 78% 100%, #0863a9 0%, transparent 65%),
+    linear-gradient(120deg, #091734, #051332 58%, #092354);
   color: white;
   padding: 3rem max(1.25rem, calc((100% - 660px) / 2));
 }
 
-header::before,
+.onda-de-dados,
 header::after {
-  content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
   pointer-events: none;
-  mask-image: linear-gradient(to right, transparent 15%, black);
 }
 
-header::before {
-  background: repeating-linear-gradient(
-    to bottom, transparent 0 31px, #9acbff24 31px 32px
-  );
+.onda-de-dados {
+  width: 100%;
+  height: 100%;
+  z-index: -2;
 }
 
 header::after {
-  background:
-    linear-gradient(90deg, transparent, #77c7ff55 65%, #b5e5ff99 92%, transparent) 0 30px / 240px 3px repeat-x,
-    linear-gradient(90deg, transparent, #77c7ff44 60%, #b5e5ff88 90%, transparent) -90px 94px / 360px 3px repeat-x,
-    linear-gradient(90deg, transparent, #77c7ff44 70%, #b5e5ff77 94%, transparent) -40px 158px / 280px 3px repeat-x;
-  animation: fluxo-de-dados 12s linear infinite;
+  content: "";
+  z-index: -1;
+  background: linear-gradient(100deg, #06132cdd, #06132c99 44%, #06132c10 88%);
 }
 
-@keyframes fluxo-de-dados {
-  to { background-position: 480px 30px, 270px 94px, 240px 158px; }
+@media (max-width: 700px) {
+  header::after {
+    background: linear-gradient(180deg, #06132cb3, #06132c80 78%, #06132c24);
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  header::after { animation: none; }
-}
 .logo-tvglobo { display: block; width: 180px; max-width: 100%; height: auto; margin-bottom: 1rem; }
 header p { margin: .35rem 0; color: #dce7ff; }
 h1 { margin: 0; font-size: clamp(1.375rem, 4.5vw, 1.75rem); line-height: 1.15; }
