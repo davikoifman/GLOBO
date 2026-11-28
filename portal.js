@@ -19,13 +19,14 @@ export function prepararEnvio({ afiliada, programa, nomeOriginal, email }) {
   const contato = email.trim().replace(/[~<>:"/\\|?*#%]/g, (caractere) =>
     `~${caractere.charCodeAt(0).toString(16).padStart(2, '0')}`
   );
-  const sufixo = `_${afiliada}_${programa}_${contato}${extensao}`;
-  const limiteTitulo = Math.min(100, 255 - sufixo.length);
+  const prefixo = `${afiliada}_${programa}_`;
+  const sufixo = `_${contato}${extensao}`;
+  const limiteTitulo = Math.min(100, 255 - prefixo.length - sufixo.length);
   if (limiteTitulo < 1) return null;
 
   const nomeBase = titulo.slice(0, limiteTitulo).replace(/[\uD800-\uDBFF]$/, '')
     || 'arquivo'.slice(0, limiteTitulo);
-  return `${nomeBase}${sufixo}`;
+  return `${prefixo}${nomeBase}${sufixo}`;
 }
 
 if (typeof document !== 'undefined') {
