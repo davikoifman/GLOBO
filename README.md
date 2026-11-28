@@ -8,17 +8,10 @@ Na pasta do projeto, execute `python3 -m http.server 8000 --bind 127.0.0.1` e ab
 
 No GitHub Pages, use **Settings → Pages → Deploy from a branch** e selecione **main / (root)**.
 
-O botão de envio em `index.html` abre a página **Solicitar arquivos** do OneDrive. Se o link mudar, atualize o endereço do botão. Para validar uma entrega, use o portal em janela anônima, envie uma base de teste e sua ficha e confirme na pasta que ambos chegaram.
+O botão de envio em `index.html` abre a página **Solicitar arquivos** do OneDrive. Se o link mudar, atualize o endereço do botão.
 
-## Fluxo e alertas
+## Fluxo de envio
 
-O portal gera dois downloads no dispositivo: a base com seu conteúdo original e a ficha JSON com o e-mail de contato. Ambos têm o prefixo `AFILIADA_PROGRAMA_UUID`. Quem envia seleciona os dois arquivos na página do OneDrive. O portal não recebe confirmação dessa página. O OneDrive pode acrescentar ao nome o identificador do remetente. O UUID continua disponível para correlacionar a base com a ficha.
+O portal aceita arquivos com extensão `.mxf` ou `.mov`. Ele prepara uma cópia com o mesmo conteúdo e acrescenta o sufixo `_AFILIADA_PROGRAMA_UUID` antes da extensão. O bloco de envio aparece quando o usuário aciona o download. Depois que o download terminar, o usuário abre o OneDrive, seleciona o arquivo renomeado e aguarda a confirmação.
 
-A equipe com acesso à pasta pode usar o e-mail da ficha para comunicar problemas no material recebido. Para automatizar essa etapa, configure um fluxo agendado no Power Automate com acesso à pasta e uma conexão de envio de e-mails corporativa:
-
-1. Liste as fichas com o sufixo `_contato.json` e leia o e-mail e o UUID do JSON. Procure a base correspondente pelo UUID seguido de `_base_`, mesmo quando o OneDrive acrescentar um prefixo.
-2. Aguarde um intervalo definido pela equipe antes de tratar um arquivo ausente, pois os dois podem chegar em momentos diferentes. Aplique as validações de conteúdo exigidas pela operação.
-3. Quando houver pendência, envie uma mensagem com o identificador e o motivo. Registre o UUID e o resultado em armazenamento restrito para evitar alertas duplicados nas próximas execuções. Use um remetente autorizado e limite os envios para evitar abuso por endereços informados em um formulário público.
-4. Teste uma entrega completa e uma ficha sem base. Se nem a ficha chegar ao OneDrive, o fluxo não terá o contato. Para alertar sobre essa situação seria necessário registrar o e-mail em um serviço separado antes do upload.
-
-O fluxo de alertas é uma configuração no ambiente Microsoft 365 e não é instalado pelo portal. Restrinja o acesso à pasta à equipe responsável, pois as fichas contêm e-mails.
+Para validar uma entrega, use o portal em janela anônima, envie uma base de teste e confirme na pasta que ela chegou com o sufixo. A seleção de formatos vale no portal. A página de solicitação do OneDrive é separada e controla o próprio upload.

@@ -28,20 +28,19 @@
           </select>
         </label>
       </div>
-      <label for="email">E-mail de contato</label>
-      <input id="email" type="email" autocomplete="email" maxlength="254" aria-describedby="email-ajuda" required>
-      <p class="ajuda" id="email-ajuda">O e-mail segue na ficha de contato para que a equipe possa avisar sobre pendências no material recebido.</p>
       <label for="arquivo">Arquivo da base</label>
-      <input id="arquivo" type="file" required>
-      <button type="submit">Preparar arquivos</button>
+      <input id="arquivo" type="file" accept=".mxf,.mov" aria-describedby="arquivo-ajuda" required>
+      <p class="ajuda" id="arquivo-ajuda">Formatos aceitos: .mxf e .mov.</p>
+      <button type="submit">Preparar arquivo</button>
     </form>
+    <section id="download" aria-labelledby="titulo-download" hidden>
+      <h2 id="titulo-download" tabindex="-1">Baixe o arquivo renomeado</h2>
+      <a id="base" class="botao">Baixar base renomeada</a>
+      <small id="nome-base"></small>
+    </section>
     <section id="entrega" aria-labelledby="titulo-entrega" hidden>
-      <h2 id="titulo-entrega" tabindex="-1">Salve e envie os dois arquivos</h2>
-      <p>Baixe a base renomeada e a ficha de contato. Depois, abra o OneDrive, selecione os dois arquivos na pasta de downloads e aguarde a confirmação na página do OneDrive.</p>
-      <ul>
-        <li><a id="base">Baixar base renomeada</a><small id="nome-base"></small></li>
-        <li><a id="ficha">Baixar ficha de contato</a><small id="nome-ficha"></small></li>
-      </ul>
+      <h2 id="titulo-entrega">Envie pelo OneDrive</h2>
+      <p>Quando o download terminar, abra o OneDrive, selecione a cópia renomeada e aguarde a confirmação do envio.</p>
       <a class="botao" href="https://tvglobocorp-my.sharepoint.com/:f:/g/personal/davi_koifman_g_globo/IgD6XQ94jKDpSYjOvYSMOW6SAaLi4gWRJyEMp4eE5_au_UU" target="_blank" rel="noopener noreferrer">Abrir OneDrive em nova aba</a>
     </section>
   </main>
