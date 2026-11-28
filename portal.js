@@ -7,15 +7,7 @@ function extensaoAceita(nome) {
   return formatos.includes(nome.slice(-4).toLowerCase());
 }
 
-function formatarData(data) {
-  const doisDigitos = (numero) => String(numero).padStart(2, '0');
-  const hora = [data.getHours(), data.getMinutes(), data.getSeconds()].map(doisDigitos).join('');
-  const dia = doisDigitos(data.getDate());
-  const mes = doisDigitos(data.getMonth() + 1);
-  return `${hora}_${dia}${mes}`;
-}
-
-export function prepararEnvio({ afiliada, programa, nomeOriginal, email, data = new Date() }) {
+export function prepararEnvio({ afiliada, programa, nomeOriginal, email }) {
   if (!extensaoAceita(nomeOriginal)) return null;
 
   const extensao = nomeOriginal.slice(-4);
@@ -27,7 +19,7 @@ export function prepararEnvio({ afiliada, programa, nomeOriginal, email, data = 
   const contato = email.trim().replace(/[~<>:"/\\|?*#%]/g, (caractere) =>
     `~${caractere.charCodeAt(0).toString(16).padStart(2, '0')}`
   );
-  const sufixo = `_${afiliada}_${programa}_${contato}_${formatarData(data)}${extensao}`;
+  const sufixo = `_${afiliada}_${programa}_${contato}${extensao}`;
   const limiteTitulo = Math.min(100, 255 - sufixo.length);
   if (limiteTitulo < 1) return null;
 

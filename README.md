@@ -12,6 +12,6 @@ O botão de envio em `index.html` abre a página **Solicitar arquivos** do OneDr
 
 ## Fluxo de envio
 
-O portal aceita arquivos com extensão `.mxf` ou `.mov`. Ele prepara uma cópia com o mesmo conteúdo e acrescenta o sufixo `_AFILIADA_PROGRAMA_EMAIL_hhmmss_ddmm` antes da extensão, usando o horário local do navegador no momento do preparo. O e-mail é obrigatório e fica visível no nome do arquivo. Caracteres incompatíveis com o OneDrive são representados por `~` seguido de dois dígitos hexadecimais. O bloco de envio aparece quando o usuário aciona o download. Depois que o download terminar, o usuário abre o OneDrive, seleciona o arquivo renomeado e aguarda a confirmação.
+O portal aceita arquivos com extensão `.mxf` ou `.mov`. Ele prepara uma cópia com o mesmo conteúdo e acrescenta o sufixo `_AFILIADA_PROGRAMA_EMAIL` antes da extensão. O e-mail é obrigatório e fica visível no nome do arquivo. Caracteres incompatíveis com o OneDrive são representados por `~` seguido de dois dígitos hexadecimais. O bloco de envio aparece quando o usuário aciona o download. Depois que o download terminar, o usuário abre o OneDrive, seleciona o arquivo renomeado e aguarda a confirmação.
 
 Para validar uma entrega, use o portal em janela anônima, envie uma base de teste e confirme na pasta que ela chegou com o sufixo. A seleção de formatos vale no portal. A página de solicitação do OneDrive é separada e controla o próprio upload.
