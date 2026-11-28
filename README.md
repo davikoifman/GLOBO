@@ -8,7 +8,7 @@ Na pasta do projeto, execute `python3 -m http.server 8000 --bind 127.0.0.1` e ab
 
 No GitHub Pages, use **Settings → Pages → Deploy from a branch** e selecione **main / (root)**.
 
-Para ativar o envio, abra a pasta de destino no OneDrive corporativo e gere o endereço com a opção **Solicitar arquivos**. O administrador do Microsoft 365 precisa permitir essa modalidade no tenant. Em `index.html`, substitua o parágrafo com ID `envio-pendente` por um link com o texto “Abrir OneDrive em nova aba” e os atributos `target="_blank" rel="noopener noreferrer"`. Antes de divulgar, abra o portal publicado e o link em janela anônima, envie uma base de teste e sua ficha, e confirme na pasta que ambos chegaram e que a sessão anônima não consegue listar os arquivos.
+O botão de envio em `index.html` abre a página **Solicitar arquivos** do OneDrive. Se o link mudar, atualize o endereço do botão. Para validar uma entrega, use o portal em janela anônima, envie uma base de teste e sua ficha e confirme na pasta que ambos chegaram.
 
 ## Fluxo e alertas
 
