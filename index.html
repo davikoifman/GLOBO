@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recebimento de Bases Jornalísticas</title>
+  <link rel="stylesheet" href="portal.css">
+  <script src="portal.js" type="module"></script>
+</head>
+<body>
+  <header>
+    <p>Operações jornalísticas</p>
+    <h1>Recebimento de bases</h1>
+    <p>Envio de materiais das afiliadas para os programas jornalísticos</p>
+  </header>
+  <main>
+    <form id="envio">
+      <h2>Identifique o material</h2>
+      <div class="campos">
+        <label>Afiliada
+          <select id="afiliada" required>
+            <option value="">Selecione</option>
+          </select>
+        </label>
+        <label>Programa
+          <select id="programa" required>
+            <option value="">Selecione</option>
+          </select>
+        </label>
+      </div>
+      <label for="email">E-mail de contato</label>
+      <input id="email" type="email" autocomplete="email" maxlength="254" aria-describedby="email-ajuda" required>
+      <p class="ajuda" id="email-ajuda">O e-mail segue na ficha de contato para que a equipe possa avisar sobre pendências no material recebido.</p>
+      <label for="arquivo">Arquivo da base</label>
+      <input id="arquivo" type="file" required>
+      <button type="submit">Preparar arquivos</button>
+    </form>
+    <section id="entrega" aria-labelledby="titulo-entrega" hidden>
+      <h2 id="titulo-entrega" tabindex="-1">Salve e envie os dois arquivos</h2>
+      <p>Baixe a base renomeada e a ficha de contato. Quando o envio estiver disponível, selecione os dois arquivos no OneDrive e aguarde a confirmação.</p>
+      <ul>
+        <li><a id="base">Baixar base renomeada</a><small id="nome-base"></small></li>
+        <li><a id="ficha">Baixar ficha de contato</a><small id="nome-ficha"></small></li>
+      </ul>
+      <p id="envio-pendente" class="ajuda">O envio ao OneDrive aguarda a configuração do link de solicitação de arquivos.</p>
+    </section>
+  </main>
+</body>
+</html>
