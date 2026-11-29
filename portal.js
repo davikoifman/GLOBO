@@ -96,6 +96,11 @@ if (typeof document !== 'undefined') {
   });
 
   base.addEventListener('click', () => {
-    if (urlDownload) entrega.hidden = false;
+    if (!urlDownload) return;
+
+    entrega.hidden = false;
+    document.getElementById('titulo-entrega').focus({ preventScroll: true });
+    const movimentoReduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    entrega.scrollIntoView({ behavior: movimentoReduzido ? 'instant' : 'smooth', block: 'start' });
   });
 }
