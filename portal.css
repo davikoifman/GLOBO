@@ -178,4 +178,4 @@ input[type="file"]::file-selector-button:hover {
 
 a { color: var(--azul); }
 small { display: block; overflow-wrap: anywhere; }
-:focus-visible { outline: 3px solid #8c4d00; outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
