@@ -2,6 +2,7 @@ const afiliadas = ['BEL', 'CAM', 'CE1', 'CUR', 'GO1', 'MAN', 'RS1', 'SAL', 'SC1'
 const programas = ['BPRA', 'PTV1', 'PTV2'];
 const formatos = ['.mxf', '.mov'];
 const erroFormato = 'Selecione um arquivo .mxf ou .mov.';
+const identificadorAntigo = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 
 function extensaoAceita(nome) {
   return formatos.includes(nome.slice(-4).toLowerCase());
@@ -11,7 +12,10 @@ export function prepararEnvio({ afiliada, programa, nomeOriginal, email }) {
   if (!extensaoAceita(nomeOriginal)) return null;
 
   const extensao = nomeOriginal.slice(-4);
-  const titulo = nomeOriginal.slice(0, -4).normalize('NFC')
+  const titulo = nomeOriginal.slice(0, -4).trim().normalize('NFC')
+    .split('_')
+    .filter((parte) => !identificadorAntigo.test(parte))
+    .join('_')
     .replace(/[<>:"/\\|?*#%\x00-\x1f]/g, '-')
     .trim()
     .replace(/^[.]+|[.]+$/g, '');
