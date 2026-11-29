@@ -89,7 +89,7 @@ form, section, .instrucoes-envio { background: white; border: 1px solid #d9e1ef;
 }
 
 .apoio-tecnico p + p {
-  margin-top: .5rem;
+  margin-top: .75rem;
 }
 
 .apoio-tecnico a {
