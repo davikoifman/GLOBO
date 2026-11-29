@@ -70,10 +70,10 @@ form, section, .instrucoes-envio { background: white; border: 1px solid #d9e1ef;
 .apoio-tecnico {
   margin-top: 1.25rem;
   padding: .9rem 1rem;
-  border-inline-start: 4px solid #17746c;
+  border-inline-start: 4px solid #ab7100;
   border-radius: .5rem;
-  background: #e8f7f3;
-  color: #17483f;
+  background: #fff2b8;
+  color: #523800;
   font-family: Georgia, serif;
 }
 
@@ -92,7 +92,7 @@ form, section, .instrucoes-envio { background: white; border: 1px solid #d9e1ef;
 }
 
 .apoio-tecnico a {
-  color: #075c55;
+  color: #654300;
   font-weight: 700;
   text-underline-offset: .15em;
 }
