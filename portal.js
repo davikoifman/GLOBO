@@ -38,6 +38,8 @@ if (typeof document !== 'undefined') {
   const download = document.getElementById('download');
   const entrega = document.getElementById('entrega');
   const base = document.getElementById('base');
+  const abrirOneDrive = document.getElementById('abrir-onedrive');
+  const outraBase = document.getElementById('outra-base');
   const campos = {
     afiliada: document.getElementById('afiliada'),
     programa: document.getElementById('programa'),
@@ -56,6 +58,7 @@ if (typeof document !== 'undefined') {
     base.removeAttribute('href');
     download.hidden = true;
     entrega.hidden = true;
+    outraBase.hidden = true;
   }
 
   function validarFormato() {
@@ -105,5 +108,17 @@ if (typeof document !== 'undefined') {
     if (!urlDownload) return;
 
     mostrarEtapa(entrega);
+  });
+
+  abrirOneDrive.addEventListener('click', () => {
+    outraBase.hidden = false;
+    outraBase.scrollIntoView({ block: 'nearest' });
+  });
+
+  outraBase.addEventListener('click', () => {
+    campos.arquivo.value = '';
+    campos.arquivo.setCustomValidity('');
+    limparDownload();
+    campos.arquivo.focus();
   });
 }

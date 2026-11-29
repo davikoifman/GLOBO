@@ -143,6 +143,27 @@ select, input { display: block; width: 100%; box-sizing: border-box; margin-top:
 }
 button, .botao, input[type="file"]::file-selector-button { display: inline-block; margin-top: 1rem; padding: .7rem 1rem; border: 0; border-radius: .45rem; background: var(--azul); color: white; font: inherit; font-weight: 650; cursor: pointer; text-decoration: none; }
 
+.acoes-entrega {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: 1rem;
+}
+
+.acoes-entrega > * {
+  margin: 0;
+}
+
+#outra-base {
+  background: #e2edfa;
+  color: var(--azul);
+  box-shadow: inset 0 0 0 1px #a9c2e2;
+}
+
+#outra-base[hidden] {
+  display: none;
+}
+
 input[type="file"]::file-selector-button {
   margin: 0 .55rem 0 0;
   padding: .45rem .75rem;

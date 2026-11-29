@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Envio de Bases - Programas Jornalísticos</title>
-  <link rel="stylesheet" href="portal.css?v=34dd5d06bef2">
+  <link rel="stylesheet" href="portal.css?v=edba8b2015ea">
   <script src="cabecalho.js" type="module"></script>
-  <script src="portal.js?v=0a8fb96c7f7f" type="module"></script>
+  <script src="portal.js?v=25213ee308fc" type="module"></script>
 </head>
 <body>
   <header>
@@ -65,7 +65,10 @@
         <h2 id="titulo-entrega" tabindex="-1">Envie pelo OneDrive</h2>
         <p>Quando o download terminar, abra o OneDrive, selecione a cópia renomeada e aguarde a confirmação do envio.</p>
         <p class="aviso-envio"><strong>Enviar apenas um arquivo por vez</strong></p>
-        <a class="botao" href="https://tvglobocorp-my.sharepoint.com/:f:/g/personal/davi_koifman_g_globo/IgD6XQ94jKDpSYjOvYSMOW6SAaLi4gWRJyEMp4eE5_au_UU" target="_blank" rel="noopener noreferrer">Abrir OneDrive em nova aba</a>
+        <div class="acoes-entrega">
+          <a id="abrir-onedrive" class="botao" href="https://tvglobocorp-my.sharepoint.com/:f:/g/personal/davi_koifman_g_globo/IgD6XQ94jKDpSYjOvYSMOW6SAaLi4gWRJyEMp4eE5_au_UU" target="_blank" rel="noopener noreferrer">Abrir OneDrive em nova aba</a>
+          <button id="outra-base" type="button" hidden>Enviar outra base</button>
+        </div>
       </section>
     </div>
   </main>
