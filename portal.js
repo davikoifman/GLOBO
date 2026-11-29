@@ -64,6 +64,13 @@ if (typeof document !== 'undefined') {
     return campos.arquivo.reportValidity();
   }
 
+  function mostrarEtapa(secao) {
+    secao.hidden = false;
+    document.getElementById(secao.getAttribute('aria-labelledby')).focus({ preventScroll: true });
+    const movimentoReduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    secao.scrollIntoView({ behavior: movimentoReduzido ? 'instant' : 'smooth', block: 'start' });
+  }
+
   form.addEventListener('input', limparDownload);
   campos.arquivo.addEventListener('change', validarFormato);
   campos.email.addEventListener('input', () => campos.email.setCustomValidity(''));
@@ -91,16 +98,12 @@ if (typeof document !== 'undefined') {
     base.href = urlDownload;
     base.download = nomeBase;
     document.getElementById('nome-base').textContent = nomeBase;
-    download.hidden = false;
-    document.getElementById('titulo-download').focus();
+    mostrarEtapa(download);
   });
 
   base.addEventListener('click', () => {
     if (!urlDownload) return;
 
-    entrega.hidden = false;
-    document.getElementById('titulo-entrega').focus({ preventScroll: true });
-    const movimentoReduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    entrega.scrollIntoView({ behavior: movimentoReduzido ? 'instant' : 'smooth', block: 'start' });
+    mostrarEtapa(entrega);
   });
 }
