@@ -43,7 +43,52 @@ header::after {
 header p { margin: .35rem 0; color: #dce7ff; }
 h1 { margin: 0; font-size: clamp(1.375rem, 4.5vw, 1.75rem); line-height: 1.15; }
 main { width: min(660px, calc(100% - 2rem)); margin: 1.5rem auto 3rem; }
-form, section { background: white; border: 1px solid #d9e1ef; border-radius: 1rem; padding: clamp(1rem, 5vw, 2rem); margin-bottom: 1rem; }
+form, section, .instrucoes-envio { background: white; border: 1px solid #d9e1ef; border-radius: 1rem; padding: clamp(1rem, 5vw, 2rem); margin-bottom: 1rem; }
+
+.instrucoes-envio {
+  color: #2f405f;
+}
+
+.instrucoes-envio h2 {
+  color: #17233b;
+}
+
+.instrucoes-envio ol {
+  margin: 0;
+  padding-inline-start: 1.4rem;
+}
+
+.instrucoes-envio li + li {
+  margin-top: .65rem;
+}
+
+.instrucoes-envio li::marker {
+  color: var(--azul);
+  font-weight: 700;
+}
+
+@media (min-width: 1240px) {
+  main {
+    width: min(1700px, calc(100% - 4rem));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 660px) minmax(0, 1fr);
+    gap: 0 1.5rem;
+    align-items: start;
+  }
+
+  .instrucoes-envio {
+    grid-column: 1;
+    justify-self: end;
+    max-width: 440px;
+    box-sizing: border-box;
+  }
+
+  main > form,
+  main > section {
+    grid-column: 2;
+  }
+}
+
 h2 { margin: 0 0 1rem; line-height: 1.2; }
 .campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 label { display: block; font-weight: 650; margin-top: .85rem; }
