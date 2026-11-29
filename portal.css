@@ -98,6 +98,11 @@ form, section, .instrucoes-envio { background: white; border: 1px solid #d9e1ef;
   text-underline-offset: .15em;
 }
 
+.exemplo-arquivo {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
 @media (min-width: 1240px) {
   main {
     width: min(1700px, calc(100% - 4rem));
