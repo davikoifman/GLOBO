@@ -50,6 +50,15 @@ label { display: block; font-weight: 650; margin-top: .85rem; }
 select, input { display: block; width: 100%; box-sizing: border-box; margin-top: .35rem; padding: .65rem; border: 1px solid #8b9ab7; border-radius: .45rem; font: inherit; color: inherit; background: white; }
 .ajuda, small { color: #465673; font-size: .875rem; }
 .ajuda { margin: .4rem 0; }
+
+.aviso-envio {
+  margin: 1rem 0 0;
+  padding: .65rem .85rem;
+  border-left: 4px solid #a85d00;
+  border-radius: .35rem;
+  background: #fff2d6;
+  color: #613700;
+}
 button, .botao { display: inline-block; margin-top: 1rem; padding: .7rem 1rem; border: 0; border-radius: .45rem; background: var(--azul); color: white; font: inherit; font-weight: 650; cursor: pointer; text-decoration: none; }
 a { color: var(--azul); }
 small { display: block; overflow-wrap: anywhere; }
