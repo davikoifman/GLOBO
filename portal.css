@@ -93,10 +93,15 @@ form, section, .instrucoes-envio { background: white; border: 1px solid #d9e1ef;
   margin-top: .75rem;
 }
 
-.apoio-tecnico a {
-  color: #654300;
-  font-weight: 700;
-  text-underline-offset: .15em;
+.botao.botao-tecnico {
+  background: #fffaf0;
+  color: var(--azul);
+  box-shadow: inset 0 0 0 1px currentColor;
+  font-family: system-ui, sans-serif;
+}
+
+.botao.botao-tecnico:hover {
+  background: #e2edfa;
 }
 
 .exemplo-arquivo {
