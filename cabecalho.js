@@ -9,6 +9,7 @@ if (contexto) {
   const raioInteracao = 155;
   const particulas = Array.from({ length: 1300 }, (_, indice) => ({
     x: Math.random(),
+    desvioCursor: 0,
     desvio: (Math.random() - Math.random()) * (indice % 3 === 0 ? 0.48 : 0.16),
     raio: indice % 5 === 0 ? 2 + Math.random() * 4 : 0.7 + Math.random() * 1.7,
     brilho: 0.46 + Math.random() * 0.49,
@@ -39,20 +40,19 @@ if (contexto) {
   let cursorAtivo = false;
   let intensidadeCursor = 0;
 
-  function desenhar(tempo) {
+  function desenhar(tempo, intervalo = 0) {
     const fase = tempo / ciclo;
     contexto.clearRect(0, 0, largura, altura);
     const quantidade = Math.min(particulas.length, Math.round(500 + largura * 0.58));
 
     for (let indice = 0; indice < quantidade; indice++) {
       const particula = particulas[indice];
-      const x = ((particula.x + fase * particula.velocidade) % 1) * (largura + 32) - 16;
+      const x = particula.x * (largura + 32) - 16;
       const onda = Math.sin(x / 165 - fase * volta) * 0.1
         + Math.sin(x / 81 + fase * volta) * 0.035;
-      const y = altura * (0.73 + onda + particula.desvio)
+      const y = altura * (0.73 + onda + particula.desvio + particula.desvioCursor)
         + Math.sin(fase * volta + particula.fase) * 5;
-      let deslocamentoX = 0;
-      let deslocamentoY = 0;
+      let passo = particula.velocidade * intervalo / ciclo;
       let influencia = 0;
 
       if (intensidadeCursor > 0.001) {
@@ -63,16 +63,24 @@ if (contexto) {
         if (distanciaQuadrada < raioInteracao ** 2) {
           const distancia = Math.sqrt(distanciaQuadrada);
           influencia = (1 - distancia / raioInteracao) ** 2 * intensidadeCursor;
-          const desvio = 19 * influencia / Math.max(distancia, 12);
-          deslocamentoX = dx * desvio;
-          deslocamentoY = dy * desvio;
+          const influenciaDirecional = influencia / Math.max(distancia, 12);
+          passo *= 1 + 0.4 * dx * influenciaDirecional;
+
+          const desvio = particula.desvioCursor + 0.075 * dy * influenciaDirecional * intervalo / altura;
+          particula.desvioCursor = Math.max(-0.1, Math.min(0.1, desvio));
         }
       }
 
       const raio = particula.raio * (1 + 0.24 * influencia);
       const brilho = particula.brilho * (0.85 + 0.15 * Math.sin(fase * volta + particula.fase));
       contexto.globalAlpha = Math.min(1, brilho + 0.58 * influencia);
-      contexto.drawImage(luz, x + deslocamentoX - raio, y + deslocamentoY - raio, raio * 2, raio * 2);
+      contexto.drawImage(luz, x - raio, y - raio, raio * 2, raio * 2);
+
+      particula.x += passo;
+      if (particula.x >= 1) {
+        particula.x %= 1;
+        particula.desvioCursor = 0;
+      }
     }
     contexto.globalAlpha = 1;
   }
@@ -86,7 +94,7 @@ if (contexto) {
     cursorY += (alvoY - cursorY) * resposta;
     const intensidadeAlvo = cursorAtivo ? 1 : 0;
     intensidadeCursor += (intensidadeAlvo - intensidadeCursor) * (1 - Math.exp(-intervalo / 75));
-    desenhar((agora - inicio) % ciclo);
+    desenhar((agora - inicio) % ciclo, intervalo);
     quadro = requestAnimationFrame(animar);
   }
 
