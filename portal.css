@@ -68,7 +68,7 @@ form, section, .instrucoes-envio { background: white; border: 1px solid #d9e1ef;
 }
 
 .apoio-tecnico {
-  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
   padding: .9rem 1rem;
   border-inline-start: 4px solid #ab7100;
   border-radius: .5rem;
@@ -77,7 +77,8 @@ form, section, .instrucoes-envio { background: white; border: 1px solid #d9e1ef;
   font-family: Georgia, serif;
 }
 
-.apoio-tecnico h3 {
+.apoio-tecnico h2 {
+  color: inherit;
   margin: 0 0 .45rem;
   font-size: 1.125rem;
   line-height: 1.25;
