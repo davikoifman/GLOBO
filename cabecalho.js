@@ -4,14 +4,14 @@ const cabecalho = canvas.parentElement;
 
 if (contexto) {
   const movimentoReduzido = matchMedia('(prefers-reduced-motion: reduce)');
-  const ciclo = 24000;
+  const ciclo = 21000;
   const volta = Math.PI * 2;
-  const raioInteracao = 130;
+  const raioInteracao = 155;
   const particulas = Array.from({ length: 1300 }, (_, indice) => ({
     x: Math.random(),
     desvio: (Math.random() - Math.random()) * (indice % 3 === 0 ? 0.48 : 0.16),
     raio: indice % 5 === 0 ? 2 + Math.random() * 4 : 0.7 + Math.random() * 1.7,
-    brilho: 0.3 + Math.random() * 0.65,
+    brilho: 0.46 + Math.random() * 0.49,
     fase: Math.random() * volta,
     velocidade: indice % 5 === 0 ? 2 : 1,
   }));
@@ -20,9 +20,9 @@ if (contexto) {
   luz.width = luz.height = 48;
   const pincel = luz.getContext('2d');
   const halo = pincel.createRadialGradient(24, 24, 0, 24, 24, 24);
-  halo.addColorStop(0, '#c9faff');
-  halo.addColorStop(0.24, '#38dfff');
-  halo.addColorStop(0.52, '#168dff9c');
+  halo.addColorStop(0, '#f2fdff');
+  halo.addColorStop(0.24, '#89eaff');
+  halo.addColorStop(0.52, '#42b9ffc4');
   halo.addColorStop(1, '#168dff00');
   pincel.fillStyle = halo;
   pincel.fillRect(0, 0, 48, 48);
@@ -34,6 +34,8 @@ if (contexto) {
   let quadroAnterior;
   let cursorX = 0;
   let cursorY = 0;
+  let alvoX = 0;
+  let alvoY = 0;
   let cursorAtivo = false;
   let intensidadeCursor = 0;
 
@@ -61,15 +63,15 @@ if (contexto) {
         if (distanciaQuadrada < raioInteracao ** 2) {
           const distancia = Math.sqrt(distanciaQuadrada);
           influencia = (1 - distancia / raioInteracao) ** 2 * intensidadeCursor;
-          const desvio = 46 * influencia / Math.max(distancia, 1);
+          const desvio = 19 * influencia / Math.max(distancia, 12);
           deslocamentoX = dx * desvio;
           deslocamentoY = dy * desvio;
         }
       }
 
-      const raio = particula.raio * (1 + 0.55 * influencia);
-      const brilho = particula.brilho * (0.78 + 0.22 * Math.sin(fase * volta + particula.fase));
-      contexto.globalAlpha = Math.min(1, brilho + 0.72 * influencia);
+      const raio = particula.raio * (1 + 0.24 * influencia);
+      const brilho = particula.brilho * (0.85 + 0.15 * Math.sin(fase * volta + particula.fase));
+      contexto.globalAlpha = Math.min(1, brilho + 0.58 * influencia);
       contexto.drawImage(luz, x + deslocamentoX - raio, y + deslocamentoY - raio, raio * 2, raio * 2);
     }
     contexto.globalAlpha = 1;
@@ -79,8 +81,11 @@ if (contexto) {
     inicio ??= agora;
     const intervalo = Math.min(50, agora - (quadroAnterior ?? agora));
     quadroAnterior = agora;
+    const resposta = 1 - Math.exp(-intervalo / 42);
+    cursorX += (alvoX - cursorX) * resposta;
+    cursorY += (alvoY - cursorY) * resposta;
     const intensidadeAlvo = cursorAtivo ? 1 : 0;
-    intensidadeCursor += (intensidadeAlvo - intensidadeCursor) * (1 - Math.exp(-intervalo / 95));
+    intensidadeCursor += (intensidadeAlvo - intensidadeCursor) * (1 - Math.exp(-intervalo / 75));
     desenhar((agora - inicio) % ciclo);
     quadro = requestAnimationFrame(animar);
   }
@@ -110,8 +115,12 @@ if (contexto) {
     if (movimentoReduzido.matches || evento.pointerType !== 'mouse') return;
 
     const area = cabecalho.getBoundingClientRect();
-    cursorX = evento.clientX - area.left;
-    cursorY = evento.clientY - area.top;
+    alvoX = evento.clientX - area.left;
+    alvoY = evento.clientY - area.top;
+    if (intensidadeCursor < 0.01) {
+      cursorX = alvoX;
+      cursorY = alvoY;
+    }
     cursorAtivo = true;
   });
 
