@@ -38,6 +38,7 @@ if (typeof document !== 'undefined') {
   const download = document.getElementById('download');
   const entrega = document.getElementById('entrega');
   const base = document.getElementById('base');
+  const nomeExibido = document.getElementById('nome-base');
   const abrirOneDrive = document.getElementById('abrir-onedrive');
   const outraBase = document.getElementById('outra-base');
   const campos = {
@@ -56,6 +57,8 @@ if (typeof document !== 'undefined') {
     if (urlDownload) URL.revokeObjectURL(urlDownload);
     urlDownload = undefined;
     base.removeAttribute('href');
+    base.removeAttribute('download');
+    nomeExibido.textContent = '';
     download.hidden = true;
     entrega.hidden = true;
     outraBase.hidden = true;
@@ -100,7 +103,7 @@ if (typeof document !== 'undefined') {
     urlDownload = URL.createObjectURL(arquivo);
     base.href = urlDownload;
     base.download = nomeBase;
-    document.getElementById('nome-base').textContent = nomeBase;
+    nomeExibido.textContent = nomeBase;
     mostrarEtapa(download);
   });
 
@@ -116,9 +119,10 @@ if (typeof document !== 'undefined') {
   });
 
   outraBase.addEventListener('click', () => {
-    campos.arquivo.value = '';
+    form.reset();
     campos.arquivo.setCustomValidity('');
+    campos.email.setCustomValidity('');
     limparDownload();
-    campos.arquivo.focus();
+    campos.afiliada.focus();
   });
 }
