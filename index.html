@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Envio de Bases - Programas Jornalísticos</title>
-  <link rel="stylesheet" href="portal.css?v=e67e749e3ac0">
+  <link rel="stylesheet" href="portal.css?v=0026e3a26efa">
   <script src="cabecalho.js" type="module"></script>
   <script src="portal.js?v=0a8fb96c7f7f" type="module"></script>
 </head>
@@ -24,40 +24,47 @@
         <li>Clique em <strong>Baixar base renomeada</strong> e aguarde o download terminar.</li>
         <li>Abra o <strong>OneDrive</strong> pelo botão do portal, selecione a cópia renomeada e aguarde a confirmação do envio. Envie um arquivo por vez.</li>
       </ol>
-    </aside>
-    <form id="envio">
-      <h2>Identifique o material</h2>
-      <div class="campos">
-        <label>Afiliada
-          <select id="afiliada" required>
-            <option value="">Selecione</option>
-          </select>
-        </label>
-        <label>Programa
-          <select id="programa" required>
-            <option value="">Selecione</option>
-          </select>
-        </label>
+      <div class="apoio-tecnico">
+        <h3>Requisitos técnicos</h3>
+        <p>Os arquivos devem ter <strong>12 segundos</strong> de duração e conter a respectiva trilha de áudio (<a href="https://globo.my.site.com/pricelist/s/observacoes-comerciais#a4f3m000000HQOvAAO-ka03m0000015gmHAAQ" target="_blank" rel="noopener noreferrer">Informações técnicas</a>).</p>
+        <p><strong>Não precisa de claquete.</strong></p>
       </div>
-      <label for="email">E-mail de identificação</label>
-      <input id="email" type="email" autocomplete="email" required aria-describedby="email-ajuda">
-      <p class="ajuda" id="email-ajuda">Insira um e-mail válido para confirmações e alertas de erros</p>
-      <label for="arquivo">Arquivo da base</label>
-      <input id="arquivo" type="file" accept=".mxf,.mov" aria-describedby="arquivo-ajuda" required>
-      <p class="ajuda" id="arquivo-ajuda">Formatos aceitos: .mxf e .mov.</p>
-      <button type="submit">Preparar arquivo</button>
-    </form>
-    <section id="download" aria-labelledby="titulo-download" hidden>
-      <h2 id="titulo-download" tabindex="-1">Baixe o arquivo renomeado</h2>
-      <a id="base" class="botao">Baixar base renomeada</a>
-      <small id="nome-base"></small>
-    </section>
-    <section id="entrega" aria-labelledby="titulo-entrega" hidden>
-      <h2 id="titulo-entrega" tabindex="-1">Envie pelo OneDrive</h2>
-      <p>Quando o download terminar, abra o OneDrive, selecione a cópia renomeada e aguarde a confirmação do envio.</p>
-      <p class="aviso-envio"><strong>Enviar apenas um arquivo por vez</strong></p>
-      <a class="botao" href="https://tvglobocorp-my.sharepoint.com/:f:/g/personal/davi_koifman_g_globo/IgD6XQ94jKDpSYjOvYSMOW6SAaLi4gWRJyEMp4eE5_au_UU" target="_blank" rel="noopener noreferrer">Abrir OneDrive em nova aba</a>
-    </section>
+    </aside>
+    <div class="fluxo-envio">
+      <form id="envio">
+        <h2>Identifique o material</h2>
+        <div class="campos">
+          <label>Afiliada
+            <select id="afiliada" required>
+              <option value="">Selecione</option>
+            </select>
+          </label>
+          <label>Programa
+            <select id="programa" required>
+              <option value="">Selecione</option>
+            </select>
+          </label>
+        </div>
+        <label for="email">E-mail de identificação</label>
+        <input id="email" type="email" autocomplete="email" required aria-describedby="email-ajuda">
+        <p class="ajuda" id="email-ajuda">Insira um e-mail válido para confirmações e alertas de erros</p>
+        <label for="arquivo">Arquivo da base</label>
+        <input id="arquivo" type="file" accept=".mxf,.mov" aria-describedby="arquivo-ajuda" required>
+        <p class="ajuda" id="arquivo-ajuda">Formatos aceitos: .mxf e .mov.</p>
+        <button type="submit">Preparar arquivo</button>
+      </form>
+      <section id="download" aria-labelledby="titulo-download" hidden>
+        <h2 id="titulo-download" tabindex="-1">Baixe o arquivo renomeado</h2>
+        <a id="base" class="botao">Baixar base renomeada</a>
+        <small id="nome-base"></small>
+      </section>
+      <section id="entrega" aria-labelledby="titulo-entrega" hidden>
+        <h2 id="titulo-entrega" tabindex="-1">Envie pelo OneDrive</h2>
+        <p>Quando o download terminar, abra o OneDrive, selecione a cópia renomeada e aguarde a confirmação do envio.</p>
+        <p class="aviso-envio"><strong>Enviar apenas um arquivo por vez</strong></p>
+        <a class="botao" href="https://tvglobocorp-my.sharepoint.com/:f:/g/personal/davi_koifman_g_globo/IgD6XQ94jKDpSYjOvYSMOW6SAaLi4gWRJyEMp4eE5_au_UU" target="_blank" rel="noopener noreferrer">Abrir OneDrive em nova aba</a>
+      </section>
+    </div>
   </main>
 </body>
 </html>

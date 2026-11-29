@@ -67,6 +67,36 @@ form, section, .instrucoes-envio { background: white; border: 1px solid #d9e1ef;
   font-weight: 700;
 }
 
+.apoio-tecnico {
+  margin-top: 1.25rem;
+  padding: .9rem 1rem;
+  border-inline-start: 4px solid #17746c;
+  border-radius: .5rem;
+  background: #e8f7f3;
+  color: #17483f;
+  font-family: Georgia, serif;
+}
+
+.apoio-tecnico h3 {
+  margin: 0 0 .45rem;
+  font-size: 1.125rem;
+  line-height: 1.25;
+}
+
+.apoio-tecnico p {
+  margin: 0;
+}
+
+.apoio-tecnico p + p {
+  margin-top: .5rem;
+}
+
+.apoio-tecnico a {
+  color: #075c55;
+  font-weight: 700;
+  text-underline-offset: .15em;
+}
+
 @media (min-width: 1240px) {
   main {
     width: min(1700px, calc(100% - 4rem));
@@ -83,9 +113,9 @@ form, section, .instrucoes-envio { background: white; border: 1px solid #d9e1ef;
     box-sizing: border-box;
   }
 
-  main > form,
-  main > section {
+  .fluxo-envio {
     grid-column: 2;
+    min-width: 0;
   }
 }
 
