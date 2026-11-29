@@ -1,6 +1,7 @@
 :root {
   color: #17233b;
-  background: #eef2f8;
+  --fundo-principal: #e2edfa;
+  background: var(--fundo-principal);
   font: 16px/1.5 system-ui, sans-serif;
   --azul: #214ba5;
 }
@@ -42,7 +43,7 @@ header::after {
 .logo-tvglobo { display: block; width: 180px; max-width: 100%; height: auto; margin-bottom: 1rem; }
 header p { margin: .35rem 0; color: #dce7ff; }
 h1 { margin: 0; font-size: clamp(1.375rem, 4.5vw, 1.75rem); line-height: 1.15; }
-main { width: min(660px, calc(100% - 2rem)); margin: 1.5rem auto 3rem; }
+main { width: min(660px, calc(100% - 2rem)); margin: 1.5rem auto 3rem; background: var(--fundo-principal); }
 form, section, .instrucoes-envio { background: white; border: 1px solid #d9e1ef; border-radius: 1rem; padding: clamp(1rem, 5vw, 2rem); margin-bottom: 1rem; }
 
 .instrucoes-envio {
