@@ -41,6 +41,8 @@ if (typeof document !== 'undefined') {
   const nomeExibido = document.getElementById('nome-base');
   const abrirOneDrive = document.getElementById('abrir-onedrive');
   const outraBase = document.getElementById('outra-base');
+  const ajudaOneDrive = document.getElementById('ajuda-onedrive');
+  const statusLinkOneDrive = document.getElementById('status-link-onedrive');
   const campos = {
     afiliada: document.getElementById('afiliada'),
     programa: document.getElementById('programa'),
@@ -62,6 +64,8 @@ if (typeof document !== 'undefined') {
     download.hidden = true;
     entrega.hidden = true;
     outraBase.hidden = true;
+    ajudaOneDrive.open = false;
+    statusLinkOneDrive.textContent = '';
   }
 
   function validarFormato() {
@@ -116,6 +120,15 @@ if (typeof document !== 'undefined') {
   abrirOneDrive.addEventListener('click', () => {
     outraBase.hidden = false;
     outraBase.scrollIntoView({ block: 'nearest' });
+  });
+
+  document.getElementById('copiar-onedrive').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(abrirOneDrive.href);
+      statusLinkOneDrive.textContent = 'Link copiado.';
+    } catch {
+      statusLinkOneDrive.textContent = 'Use o menu do link “Abrir OneDrive em nova aba” para copiar o endereço.';
+    }
   });
 
   outraBase.addEventListener('click', () => {
