@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Envio de Bases - Programas Jornalísticos</title>
-  <link rel="stylesheet" href="portal.css?v=dcb3e0f5739d">
+  <link rel="stylesheet" href="portal.css?v=2e1449dbe31c">
   <script src="cabecalho.js?v=64ace09df4de" type="module"></script>
-  <script src="portal.js?v=4a56a7b9f49d" type="module"></script>
+  <script src="portal.js?v=3dfd7e909708" type="module"></script>
 </head>
 <body>
   <header>
@@ -30,7 +30,7 @@
         <li>Selecione a afiliada e o programa e informe um e-mail válido.</li>
         <li>Escolha um arquivo <strong>.mxf</strong> ou <strong>.mov</strong> e clique em <strong>Preparar arquivo</strong>.</li>
         <li>Clique em <strong>Baixar base renomeada</strong> e aguarde o download terminar.</li>
-        <li>Abra o <strong>OneDrive</strong> pelo botão do portal, selecione a cópia renomeada e aguarde a confirmação do envio.</li>
+        <li>Clique em <strong>Continuar para o ambiente seguro</strong>. Na nova aba, selecione a cópia renomeada e aguarde a confirmação do envio.</li>
       </ol>
     </aside>
     <div class="fluxo-envio">
@@ -62,19 +62,13 @@
         <small id="nome-base"></small>
       </section>
       <section id="entrega" aria-labelledby="titulo-entrega" hidden>
-        <h2 id="titulo-entrega" tabindex="-1">Envie pelo OneDrive</h2>
-        <p>Quando o download terminar, abra o OneDrive, selecione a cópia renomeada e aguarde a confirmação do envio.</p>
+        <h2 id="titulo-entrega" tabindex="-1">Envio em ambiente seguro</h2>
+        <p>Quando o download terminar, continue para o envio. A página de recebimento será aberta em outra aba. Selecione a cópia renomeada e aguarde a confirmação.</p>
         <p class="aviso-envio"><strong>Enviar apenas um arquivo por vez</strong></p>
         <div class="acoes-entrega">
-          <a id="abrir-onedrive" class="botao" href="https://tvglobocorp.sharepoint.com/:f:/s/GDC-PRODUOCOMERCIAL2/IgAflBD3iSuMRZhuKHi7lBVOAe0dw2nFkNukZ96hrK4PONw" target="_blank" rel="noopener noreferrer">Abrir OneDrive em nova aba</a>
+          <a id="abrir-onedrive" class="botao" href="https://tvglobocorp.sharepoint.com/:f:/s/GDC-PRODUOCOMERCIAL2/IgAflBD3iSuMRZhuKHi7lBVOAe0dw2nFkNukZ96hrK4PONw" target="_blank" rel="noopener noreferrer">Continuar para o ambiente seguro</a>
           <button id="outra-base" type="button" hidden>Enviar outra base</button>
         </div>
-        <details class="ajuda-onedrive" id="ajuda-onedrive">
-          <summary>O OneDrive informou que você não tem permissão?</summary>
-          <p>Copie o link e cole-o em uma janela anônima ou InPrivate, sem entrar na conta Microsoft.</p>
-          <button id="copiar-onedrive" type="button">Copiar link do OneDrive</button>
-          <p class="ajuda" id="status-link-onedrive" role="status"></p>
-        </details>
       </section>
     </div>
   </main>
